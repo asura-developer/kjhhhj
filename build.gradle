@@ -1,0 +1,122 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.2'
+    id 'io.spring.dependency-management' version '1.1.4'
+    id 'com.google.cloud.tools.jib' version '3.4.4'
+}
+
+group = 'com.backend'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = '17'
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation group: 'org.apache.tika', name: 'tika-core', version: '3.1.0'
+    implementation group: 'org.springdoc', name: 'springdoc-openapi-ui', version: '1.8.0'
+
+    // COMPRESS IMAGE
+    implementation 'net.coobird:thumbnailator:0.4.8'
+
+    // *** EXPORT TO EXCEL ***
+    implementation 'org.apache.poi:poi:5.2.5'
+    implementation 'org.apache.poi:poi-ooxml:5.2.5'
+
+    // *** EXPORT TO PDF ***
+    implementation 'com.itextpdf:itextpdf:5.5.13.3'
+    implementation 'org.apache.pdfbox:pdfbox:3.0.0'
+    implementation 'org.bouncycastle:bcpkix-jdk18on:1.76'
+
+    // ** MAIL SENDER
+    implementation 'org.springframework:spring-context-support:5.2.8.RELEASE'
+    implementation 'org.springframework.boot:spring-boot-starter-mail:2.5.6'
+
+    // **FILE TRANSFER PROTOCOL (FTP)
+    testImplementation 'org.mockftpserver:MockFtpServer:2.7.1'
+    implementation 'commons-net:commons-net:3.8.0'
+
+    // ** TELEGRAM BOT
+    implementation 'org.telegram:telegrambots-spring-boot-starter:6.7.0'
+    implementation 'org.telegram:telegrambots-abilities:6.7.0'
+
+    // ** EMOJI
+    implementation 'com.vdurmont:emoji-java:5.1.1'
+
+    // *** OSS ALIBABA CLOUD ***
+    implementation 'commons-io:commons-io:2.15.1'
+    implementation 'com.aliyun.oss:aliyun-sdk-oss:3.17.2'
+
+    // *** PAGINATE ***
+    implementation 'com.github.pagehelper:pagehelper-spring-boot-starter:1.4.6'
+
+    // *** CUSTOM PAGINATE ***
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.13.0'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.14.0-rc1'
+
+    // *** MAPSTRUCT ***
+    implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+    annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    implementation group: 'org.springframework.boot', name: 'spring-boot-starter-data-mongodb', version: '3.4.2'
+
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.3'
+
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    runtimeOnly 'org.postgresql:postgresql'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter-test:3.0.3'
+    testImplementation 'org.springframework.security:spring-security-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+jib {
+    from {
+        image = "eclipse-temurin:17-jre-alpine"
+    }
+    to {
+        image = "tlairexpress/${project.name}"
+        auth {
+            username = project.findProperty("dockerUsername") ?: System.getenv("DOCKER_USERNAME") ?: ""
+            password = project.findProperty("dockerPassword") ?: System.getenv("DOCKER_PASSWORD") ?: ""
+        }
+    }
+    container {
+        workingDirectory = '/app'
+        environment = [
+                'SPRING_PROFILES_ACTIVE': 'prod'
+        ]
+    }
+}
+
+// Build and Push Image to Docker Hub
+// ./gradlew jib --parallel --info
+
+// Build Image Only
+// ./gradlew jibDockerBuild

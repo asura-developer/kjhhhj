@@ -1,0 +1,20 @@
+ package com.backend.tl1system_fwf_logistics_spring.app.salesmanType.repository;
+
+ import com.backend.tl1system_fwf_logistics_spring.app.salesmanType.model.SalesmanType;
+ import jakarta.validation.constraints.NotNull;
+ import org.springframework.data.jpa.repository.Query;
+ import org.springframework.data.repository.CrudRepository;
+ import org.springframework.stereotype.Repository;
+ import java.util.UUID;
+
+ @Repository
+ public interface SalesmanTypeRepository extends CrudRepository<SalesmanType, UUID> {
+     @Query(
+             value = "select * from salesman_type " +
+                     "where salesman_type_id = :salesmanTypeId " +
+                     "and deleted_status = 0",
+             nativeQuery = true
+     )
+     SalesmanType findBySalesmanTypeId(UUID salesmanTypeId);
+
+ }

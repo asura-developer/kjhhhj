@@ -1,0 +1,16 @@
+package com.backend.tl1system_fwf_logistics_spring.app.companyCustomerSystemAuthorityPlatform.model;
+
+import com.backend.tl1system_fwf_logistics_spring.app.companySystemAuthorityPlatform.model.CompanySystemAuthorityPlatform;
+import com.backend.tl1system_fwf_logistics_spring.app.companySystemAuthorityPlatform.model.CompanySystemAuthorityPlatformSaveDto;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+@Mapper(componentModel = "spring")
+public interface CompanyCustomerSystemAuthorityPlatformMapStruct {
+
+     CompanyCustomerSystemAuthorityPlatform companyCustomerSystemAuthorityPlatformCreateDtoToCompanyCustomerSystemAuthorityPlatform(CompanyCustomerSystemAuthorityPlatformCreateDto createDto);
+
+     CompanyCustomerSystemAuthorityPlatform companyCustomerSystemAuthorityPlatformUpdateDtoToCompanyCustomerSystemAuthorityPlatform(CompanyCustomerSystemAuthorityPlatformUpdateDto updateDto);
+     CompanyCustomerSystemAuthorityPlatform companyCustomerSystemAuthorityPlatformSaveDtoToCompanyCustomerSystemAuthorityPlatform(CompanyCustomerSystemAuthorityPlatformSaveDto saveDto);
+
+}

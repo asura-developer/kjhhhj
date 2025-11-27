@@ -1,0 +1,13 @@
+package com.backend.tl1system_fwf_logistics_spring.app.companyCustomerSystemRoleAuthority.model;
+
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+@Mapper(componentModel = "spring")
+public interface CompanyCustomerSystemRoleAuthorityMapStruct {
+
+     CompanyCustomerSystemRoleAuthority companyCustomerSystemRoleAuthorityCreateDtoToCompanyCustomerSystemRoleAuthority(CompanyCustomerSystemRoleAuthorityCreateDto createDto);
+
+     CompanyCustomerSystemRoleAuthority companyCustomerSystemRoleAuthorityUpdateDtoToCompanyCustomerSystemRoleAuthority(CompanyCustomerSystemRoleAuthorityUpdateDto updateDto);
+
+}

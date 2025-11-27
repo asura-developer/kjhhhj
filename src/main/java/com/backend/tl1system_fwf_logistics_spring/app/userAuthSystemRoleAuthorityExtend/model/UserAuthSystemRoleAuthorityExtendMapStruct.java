@@ -1,0 +1,16 @@
+package com.backend.tl1system_fwf_logistics_spring.app.userAuthSystemRoleAuthorityExtend.model;
+
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+@Mapper(componentModel = "spring")
+public interface UserAuthSystemRoleAuthorityExtendMapStruct {
+
+     UserAuthSystemRoleAuthorityExtend userAuthSystemRoleAuthorityExtendCreateDtoToUserAuthSystemRoleAuthorityExtend(UserAuthSystemRoleAuthorityExtendCreateDto userAuthSystemRoleAuthorityExtendCreateDto);
+
+     UserAuthSystemRoleAuthorityExtend userAuthSystemRoleAuthorityExtendUpdateDtoToUserAuthSystemRoleAuthorityExtend(UserAuthSystemRoleAuthorityExtendUpdateDto userAuthSystemRoleAuthorityExtendUpdateDto);
+
+     @Mapping(target = "companySystemAuthority.companySystemAuthorityId", source = "companySystemAuthorityId")
+     UserAuthSystemRoleAuthorityExtend userAuthSystemRoleAuthorityExtendSaveDtoToUserAuthSystemRoleAuthorityExtend(UserAuthSystemRoleAuthorityExtendSaveDto userAuthSystemRoleAuthorityExtendSaveDto);
+
+}

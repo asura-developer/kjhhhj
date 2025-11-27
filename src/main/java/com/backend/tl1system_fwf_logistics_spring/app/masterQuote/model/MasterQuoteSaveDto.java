@@ -1,0 +1,11 @@
+package com.backend.tl1system_fwf_logistics_spring.app.masterQuote.model;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import java.util.UUID;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public record MasterQuoteSaveDto(
+        UUID masterQuoteId,
+        String masterQuoteNumber
+) {}
